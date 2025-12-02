@@ -1,0 +1,956 @@
+{
+    "project": {
+        "name": "Chand Garments",
+        "description": "Quality & Comfort Garments for Kids, Teens, and Ladies — Perfect for Every Season",
+        "type": "Next.js E-commerce Website",
+        "version": "1.0.0",
+        "fonts": {
+            "primary": "Barlow Condensed",
+            "import": "@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');"
+        },
+        "dependencies": {
+            "@hookform/resolvers": "^3.9.1",
+            "@radix-ui/react-dialog": "^1.1.4",
+            "@radix-ui/react-dropdown-menu": "^2.1.4",
+            "@radix-ui/react-navigation-menu": "^1.2.3",
+            "@radix-ui/react-select": "^2.1.4",
+            "@radix-ui/react-slot": "^1.1.1",
+            "class-variance-authority": "^0.7.1",
+            "clsx": "^2.1.1",
+            "embla-carousel-react": "^8.5.1",
+            "framer-motion": "^11.15.0",
+            "lenis": "^1.1.17",
+            "lucide-react": "^0.468.0",
+            "next": "^15.1.0",
+            "next-themes": "^0.4.4",
+            "react": "^19.0.0",
+            "react-dom": "^19.0.0",
+            "react-hook-form": "^7.54.2",
+            "react-icons": "^5.5.0",
+            "tailwind-merge": "^2.6.0",
+            "tailwindcss-animate": "^1.0.7",
+            "zod": "^3.24.1"
+        },
+        "devDependencies": {
+            "@types/node": "^22.10.2",
+            "@types/react": "^19.0.2",
+            "@types/react-dom": "^19.0.2",
+            "autoprefixer": "^10.4.20",
+            "eslint": "^9.17.0",
+            "eslint-config-next": "^15.1.0",
+            "postcss": "^8.4.49",
+            "tailwindcss": "^3.4.17",
+            "typescript": "^5.7.2"
+        },
+        "structure": {
+            "src": {
+                "app": {
+                    "layout.tsx": {
+                        "description": "Root layout with font configuration and theme provider"
+                    },
+                    "page.tsx": {
+                        "route": "/",
+                        "component": "HomePage"
+                    },
+                    "about": {
+                        "page.tsx": {
+                            "route": "/about",
+                            "component": "AboutPage"
+                        }
+                    },
+                    "collections": {
+                        "page.tsx": {
+                            "route": "/collections",
+                            "component": "CollectionsPage"
+                        },
+                        "kids": {
+                            "page.tsx": {
+                                "route": "/collections/kids",
+                                "component": "KidsCollectionPage"
+                            }
+                        },
+                        "teens": {
+                            "page.tsx": {
+                                "route": "/collections/teens",
+                                "component": "TeensCollectionPage"
+                            }
+                        },
+                        "ladies": {
+                            "page.tsx": {
+                                "route": "/collections/ladies",
+                                "component": "LadiesCollectionPage"
+                            }
+                        },
+                        "summer": {
+                            "page.tsx": {
+                                "route": "/collections/summer",
+                                "component": "SummerCollectionPage"
+                            }
+                        },
+                        "winter": {
+                            "page.tsx": {
+                                "route": "/collections/winter",
+                                "component": "WinterCollectionPage"
+                            }
+                        }
+                    },
+                    "gallery": {
+                        "page.tsx": {
+                            "route": "/gallery",
+                            "component": "ProductGalleryPage"
+                        }
+                    },
+                    "size-guide": {
+                        "page.tsx": {
+                            "route": "/size-guide",
+                            "component": "SizeGuidePage"
+                        }
+                    },
+                    "offers": {
+                        "page.tsx": {
+                            "route": "/offers",
+                            "component": "OffersPage"
+                        }
+                    },
+                    "testimonials": {
+                        "page.tsx": {
+                            "route": "/testimonials",
+                            "component": "TestimonialsPage"
+                        }
+                    },
+                    "contact": {
+                        "page.tsx": {
+                            "route": "/contact",
+                            "component": "ContactPage"
+                        }
+                    },
+                    "faq": {
+                        "page.tsx": {
+                            "route": "/faq",
+                            "component": "FAQPage"
+                        }
+                    },
+                    "terms": {
+                        "page.tsx": {
+                            "route": "/terms",
+                            "component": "TermsPage"
+                        }
+                    },
+                    "privacy": {
+                        "page.tsx": {
+                            "route": "/privacy",
+                            "component": "PrivacyPage"
+                        }
+                    },
+                    "returns": {
+                        "page.tsx": {
+                            "route": "/returns",
+                            "component": "ReturnsPage"
+                        }
+                    }
+                },
+                "components": {
+                    "ui": {
+                        "button.tsx": "Reusable button component with variants",
+                        "card.tsx": "Card component for product displays",
+                        "dialog.tsx": "Modal dialog component",
+                        "dropdown-menu.tsx": "Dropdown menu component",
+                        "navigation-menu.tsx": "Navigation menu component",
+                        "select.tsx": "Select dropdown component",
+                        "carousel.tsx": "Carousel component using embla-carousel",
+                        "form.tsx": "Form components with react-hook-form integration"
+                    },
+                    "layout": {
+                        "Header.tsx": "Site header with navigation",
+                        "Footer.tsx": "Site footer with links and contact info",
+                        "MobileNav.tsx": "Mobile navigation menu"
+                    },
+                    "home": {
+                        "HeroSection.tsx": "Hero section with title and CTA",
+                        "FeaturedCategories.tsx": "Grid of main categories",
+                        "WhyChooseUs.tsx": "Benefits section",
+                        "NewArrivals.tsx": "Latest products showcase",
+                        "SeasonalHighlight.tsx": "Summer/Winter highlights",
+                        "CTASection.tsx": "Call to action with contact buttons"
+                    },
+                    "collections": {
+                        "CategoryCard.tsx": "Individual category card",
+                        "ProductCard.tsx": "Product display card",
+                        "ProductFilter.tsx": "Filter component for products",
+                        "CollectionGrid.tsx": "Grid layout for products"
+                    },
+                    "shared": {
+                        "SectionHeading.tsx": "Reusable section heading",
+                        "ContactButtons.tsx": "Phone/WhatsApp buttons",
+                        "LoadingSpinner.tsx": "Loading indicator",
+                        "BackToTop.tsx": "Scroll to top button"
+                    }
+                },
+                "lib": {
+                    "utils.ts": "Utility functions (cn, etc.)",
+                    "constants.ts": "Site constants and configuration"
+                },
+                "hooks": {
+                    "use-mobile.tsx": "Mobile detection hook",
+                    "use-smooth-scroll.tsx": "Lenis smooth scroll hook"
+                },
+                "styles": {
+                    "globals.css": "Global styles with Tailwind directives"
+                },
+                "types": {
+                    "index.ts": "TypeScript type definitions"
+                }
+            },
+            "public": {
+                "images": {
+                    "logo.png": "Chand Garments logo",
+                    "products": {
+                        "kids": "Kids product images",
+                        "teens": "Teens product images",
+                        "ladies": "Ladies product images",
+                        "summer": "Summer collection images",
+                        "winter": "Winter collection images"
+                    },
+                    "banners": "Hero and promotional banners"
+                },
+                "icons": {
+                    "favicon.ico": "Site favicon"
+                }
+            }
+        },
+        "pages": {
+            "home": {
+                "route": "/",
+                "sections": {
+                    "hero": {
+                        "title": "Welcome to Chand Garments",
+                        "subtitle": "Quality & Comfort Garments for Kids, Teens, and Ladies — Perfect for Every Season.",
+                        "body": "Discover premium-quality clothing for children, teenagers, and women. Whether you're looking for summer-friendly cotton wear or cozy winter outfits, Chand Garments brings you trendy, durable, and affordable fashion for the whole family.",
+                        "buttons": [
+                            {
+                                "text": "Explore Collections",
+                                "link": "/collections",
+                                "variant": "primary"
+                            },
+                            {
+                                "text": "Call/WhatsApp Us to Order",
+                                "link": "/contact",
+                                "variant": "secondary"
+                            }
+                        ]
+                    },
+                    "featuredCategories": {
+                        "heading": "Explore Our Main Categories",
+                        "subtext": "Find your perfect outfit from our wide range of designs.",
+                        "categories": [
+                            {
+                                "name": "Kids Wear (0–12 Years)",
+                                "description": "Soft, comfortable, and stylish clothing designed for everyday wear.",
+                                "link": "/collections/kids",
+                                "icon": "Baby"
+                            },
+                            {
+                                "name": "Teens Wear (13–16 Years)",
+                                "description": "Trendy fashion for growing boys and girls who love modern styles.",
+                                "link": "/collections/teens",
+                                "icon": "Users"
+                            },
+                            {
+                                "name": "Ladies Wear",
+                                "description": "Elegant, casual, and seasonal garments for daily comfort.",
+                                "link": "/collections/ladies",
+                                "icon": "ShoppingBag"
+                            },
+                            {
+                                "name": "Summer Collection",
+                                "description": "Lightweight, breathable fabrics perfect for hot weather.",
+                                "link": "/collections/summer",
+                                "icon": "Sun"
+                            },
+                            {
+                                "name": "Winter Collection",
+                                "description": "Cozy sweaters, hoodies, jackets, and warm suits for winter.",
+                                "link": "/collections/winter",
+                                "icon": "Snowflake"
+                            }
+                        ]
+                    },
+                    "whyChooseUs": {
+                        "heading": "Why Families Trust Chand Garments",
+                        "benefits": [
+                            "High-quality fabrics that feel great on the skin",
+                            "Trendy designs for children, teenagers, and ladies",
+                            "Affordable pricing for all families",
+                            "Seasonal variety with new stock regularly",
+                            "Customer-first approach",
+                            "Trusted reputation in the local community"
+                        ]
+                    },
+                    "newArrivals": {
+                        "heading": "Latest Arrivals",
+                        "text": "Check out our newest additions to the collection. Fresh designs, vibrant colors, and comfortable fits for kids, teens, and ladies.",
+                        "productsToShow": 8
+                    },
+                    "seasonalHighlight": {
+                        "summer": {
+                            "title": "Summer Essentials",
+                            "description": "Stay cool with our soft cotton shirts, T-shirts, frocks, shorts, lawn suits, and breathable daily wear."
+                        },
+                        "winter": {
+                            "title": "Winter Essentials",
+                            "description": "Wrap yourself in comfort with our sweaters, woolen suits, jackets, hoodies, and warm toddler sets."
+                        }
+                    },
+                    "cta": {
+                        "heading": "Want to Buy Something?",
+                        "text": "Call or message us anytime to check availability or place an order.",
+                        "phone": "[Your Number]",
+                        "whatsapp": "[Your Number]"
+                    }
+                }
+            },
+            "about": {
+                "route": "/about",
+                "sections": {
+                    "ourStory": {
+                        "heading": "Our Story",
+                        "content": "Chand Garments is a family-owned clothing shop dedicated to providing high-quality garments for children, teenagers, and ladies. What began as a small shop has grown into a trusted name known for affordable prices, comfortable fabrics, and stylish designs. For years, we have proudly served our customers with seasonal collections that bring comfort, durability, and fashion into their daily lives."
+                    },
+                    "whatWeOffer": {
+                        "heading": "What We Offer",
+                        "offerings": [
+                            {
+                                "title": "Kids Garments (0–12 years)",
+                                "description": "Soft, cute, durable outfits for babies, toddlers, and children."
+                            },
+                            {
+                                "title": "Big Kids / Teens Garments (13–16 years)",
+                                "description": "Modern designs and stylish wear for growing teens."
+                            },
+                            {
+                                "title": "Ladies Garments",
+                                "description": "Daily-wear suits, lawn dresses, winter shawls, and casual outfits."
+                            },
+                            {
+                                "title": "Seasonal Wear",
+                                "description": "Complete summer and winter collections for all age groups."
+                            }
+                        ]
+                    },
+                    "mission": {
+                        "heading": "Our Mission",
+                        "content": "To provide comfortable, affordable, and trendy garments that make families feel good every day."
+                    },
+                    "coreValues": {
+                        "heading": "Our Core Values",
+                        "values": [
+                            "Quality",
+                            "Trust",
+                            "Affordability",
+                            "Comfort",
+                            "Customer Satisfaction"
+                        ]
+                    },
+                    "whyCustomersChooseUs": {
+                        "heading": "Why Customers Choose Us",
+                        "reasons": [
+                            "Reliable quality",
+                            "Fair prices",
+                            "Updated designs",
+                            "Honest dealing",
+                            "A friendly shopping experience"
+                        ]
+                    }
+                }
+            },
+            "collections": {
+                "route": "/collections",
+                "intro": {
+                    "heading": "Explore Our Complete Range",
+                    "text": "Find the perfect outfit for every season and every age group. Choose from our Kids, Teens, Ladies, Summer, and Winter collections."
+                },
+                "categories": [
+                    {
+                        "id": "kids",
+                        "name": "Kids Collection (0–12 Years)",
+                        "description": "Soft, colorful, and comfortable clothing for everyday use — including T-shirts, frocks, shorts, trousers, shirts, and baby suits.",
+                        "link": "/collections/kids"
+                    },
+                    {
+                        "id": "teens",
+                        "name": "Teens Collection (13–16 Years)",
+                        "description": "Trendy hoodies, stylish shirts, jeans, trousers, and winter warmers designed for today's teens.",
+                        "link": "/collections/teens"
+                    },
+                    {
+                        "id": "ladies",
+                        "name": "Ladies Collection",
+                        "description": "Elegant lawn suits, casual wear, kurtis, shawls, and seasonal outfits perfect for daily wear.",
+                        "link": "/collections/ladies"
+                    },
+                    {
+                        "id": "summer",
+                        "name": "Summer Collection",
+                        "description": "Breathable cotton, lawn suits, bright prints, airy kids wear — everything you need to stay cool.",
+                        "link": "/collections/summer"
+                    },
+                    {
+                        "id": "winter",
+                        "name": "Winter Collection",
+                        "description": "Warm sweaters, jackets, hoodies, woolen suits, and soft winter outfits for every age group.",
+                        "link": "/collections/winter"
+                    }
+                ]
+            },
+            "kidsCollection": {
+                "route": "/collections/kids",
+                "intro": {
+                    "heading": "Kids Wear (0–12 Years)",
+                    "text": "Comfortable, soft, and adorable clothing for your little ones. Perfect for school, daily wear, and special occasions."
+                },
+                "categories": [
+                    "T-Shirts",
+                    "Shirts",
+                    "Shorts",
+                    "Jeans",
+                    "Baby Rompers",
+                    "Frocks",
+                    "Winter suits",
+                    "Hoodies",
+                    "Sweaters"
+                ],
+                "productExample": {
+                    "name": "Cotton Summer Frock",
+                    "ageGroup": "3–7 Years",
+                    "fabric": "100% Soft Cotton",
+                    "description": "Light and breathable frock perfect for summer outings and daily wear.",
+                    "actions": [
+                        "Call to order",
+                        "WhatsApp us for availability"
+                    ]
+                }
+            },
+            "teensCollection": {
+                "route": "/collections/teens",
+                "intro": {
+                    "heading": "Clothing for Teen Boys & Girls (13–16 Years)",
+                    "text": "Trendy, comfortable, and stylish — designed for school, casual outings, and everyday fashion."
+                },
+                "categories": [
+                    "Hoodies",
+                    "Jeans",
+                    "Casual Shirts",
+                    "Trousers",
+                    "Stylish Tops",
+                    "Winter Jackets"
+                ],
+                "productExample": {
+                    "name": "Teen Boys Hoodie",
+                    "age": "13–16 years",
+                    "fabric": "Soft fleece",
+                    "description": "Warm and stylish hoodie perfect for winter.",
+                    "actions": [
+                        "Call to order",
+                        "WhatsApp to order"
+                    ]
+                }
+            },
+            "ladiesCollection": {
+                "route": "/collections/ladies",
+                "intro": {
+                    "heading": "Ladies Wear — Style Meets Comfort",
+                    "text": "From casual daily-wear suits to lawn dresses and warm winter shawls, we bring a complete range of ladies garments."
+                },
+                "categories": [
+                    "Lawn suits",
+                    "Printed suits",
+                    "Winter shawls",
+                    "Kurtis",
+                    "Casual tops"
+                ],
+                "productExample": {
+                    "name": "Lawn Printed Suit",
+                    "fabric": "Premium Lawn",
+                    "description": "Soft, breathable, and perfect for everyday summer wear.",
+                    "actions": [
+                        "Call to Order",
+                        "WhatsApp Us"
+                    ]
+                }
+            },
+            "summerCollection": {
+                "route": "/collections/summer",
+                "intro": {
+                    "heading": "Summer Collection",
+                    "text": "Stay cool this summer with our fresh and breathable clothing range."
+                },
+                "categories": [
+                    "Cotton T-shirts",
+                    "Shorts",
+                    "Summer frocks",
+                    "Lawn suits",
+                    "Lightweight baby wear"
+                ]
+            },
+            "winterCollection": {
+                "route": "/collections/winter",
+                "intro": {
+                    "heading": "Winter Collection",
+                    "text": "Warm, cozy, and stylish winter clothing for the entire family."
+                },
+                "categories": [
+                    "Hoodies",
+                    "Jackets",
+                    "Sweaters",
+                    "Woolen suits",
+                    "Winter caps & sets"
+                ]
+            },
+            "gallery": {
+                "route": "/gallery",
+                "intro": {
+                    "heading": "All Products — One Place",
+                    "text": "Browse our complete range of clothing items from all categories."
+                },
+                "filters": {
+                    "categories": [
+                        "Kids",
+                        "Teens",
+                        "Ladies"
+                    ],
+                    "seasons": [
+                        "Summer",
+                        "Winter"
+                    ],
+                    "priceRange": true,
+                    "types": [
+                        "Shirts",
+                        "Frocks",
+                        "Hoodies",
+                        "Suits",
+                        "etc."
+                    ]
+                },
+                "cta": "Call / WhatsApp to Order"
+            },
+            "sizeGuide": {
+                "route": "/size-guide",
+                "charts": {
+                    "kids": {
+                        "heading": "Kids Size Chart",
+                        "columns": [
+                            "Age",
+                            "Chest",
+                            "Length",
+                            "Waist"
+                        ],
+                        "rows": [
+                            {
+                                "age": "1–2 Years",
+                                "chest": "—",
+                                "length": "—",
+                                "waist": "—"
+                            },
+                            {
+                                "age": "3–5 Years",
+                                "chest": "—",
+                                "length": "—",
+                                "waist": "—"
+                            },
+                            {
+                                "age": "6–8 Years",
+                                "chest": "—",
+                                "length": "—",
+                                "waist": "—"
+                            },
+                            {
+                                "age": "9–12 Years",
+                                "chest": "—",
+                                "length": "—",
+                                "waist": "—"
+                            }
+                        ]
+                    },
+                    "teens": {
+                        "heading": "Teens Size Chart",
+                        "columns": [
+                            "Age",
+                            "Chest",
+                            "Length",
+                            "Waist"
+                        ],
+                        "rows": [
+                            {
+                                "age": "13–14",
+                                "chest": "—",
+                                "length": "—",
+                                "waist": "—"
+                            },
+                            {
+                                "age": "15–16",
+                                "chest": "—",
+                                "length": "—",
+                                "waist": "—"
+                            }
+                        ]
+                    },
+                    "ladies": {
+                        "heading": "Ladies Size Chart",
+                        "columns": [
+                            "Size",
+                            "Chest",
+                            "Length",
+                            "Waist"
+                        ],
+                        "rows": [
+                            {
+                                "size": "Small",
+                                "chest": "—",
+                                "length": "—",
+                                "waist": "—"
+                            },
+                            {
+                                "size": "Medium",
+                                "chest": "—",
+                                "length": "—",
+                                "waist": "—"
+                            },
+                            {
+                                "size": "Large",
+                                "chest": "—",
+                                "length": "—",
+                                "waist": "—"
+                            }
+                        ]
+                    }
+                }
+            },
+            "offers": {
+                "route": "/offers",
+                "intro": {
+                    "heading": "Special Offers & Discounts",
+                    "text": "Save more with seasonal discounts and limited-time offers."
+                },
+                "currentOffers": [
+                    {
+                        "title": "Summer Sale",
+                        "description": "Up to 20% Off",
+                        "type": "seasonal"
+                    },
+                    {
+                        "title": "Winter Clearance",
+                        "description": "Flat 15% Off",
+                        "type": "seasonal"
+                    },
+                    {
+                        "title": "Buy 2 Kids Wear, Get 1 Free",
+                        "description": "Limited time offer",
+                        "type": "bundle"
+                    }
+                ]
+            },
+            "testimonials": {
+                "route": "/testimonials",
+                "intro": {
+                    "heading": "What Our Customers Say About Us"
+                },
+                "reviews": [
+                    {
+                        "name": "Ayesha R.",
+                        "review": "Great quality clothing for my kids. Very comfortable and affordable.",
+                        "rating": 5
+                    },
+                    {
+                        "name": "Mehmood K.",
+                        "review": "I love their winter collection. Cozy and durable.",
+                        "rating": 5
+                    },
+                    {
+                        "name": "Sana I.",
+                        "review": "My teenage daughter loved the hoodies. Highly recommended!",
+                        "rating": 5
+                    }
+                ]
+            },
+            "contact": {
+                "route": "/contact",
+                "heading": "Get in Touch",
+                "details": {
+                    "shopName": "Chand Garments",
+                    "address": "[Your Address - To be provided]",
+                    "phone": "[Your Number]",
+                    "whatsapp": "[Your Number]",
+                    "storeTiming": "10:00 AM – 9:00 PM"
+                },
+                "buttons": [
+                    {
+                        "text": "Call Now",
+                        "icon": "Phone",
+                        "action": "call"
+                    },
+                    {
+                        "text": "WhatsApp Now",
+                        "icon": "MessageCircle",
+                        "action": "whatsapp"
+                    }
+                ]
+            },
+            "faq": {
+                "route": "/faq",
+                "heading": "Frequently Asked Questions",
+                "questions": [
+                    {
+                        "question": "How can I order?",
+                        "answer": "Simply call or WhatsApp us to check availability and book your items."
+                    },
+                    {
+                        "question": "Do you deliver?",
+                        "answer": "Yes, we can arrange delivery within Pakistan."
+                    },
+                    {
+                        "question": "What sizes are available?",
+                        "answer": "Sizes range from newborn to 16 years, and Small to Large for ladies."
+                    },
+                    {
+                        "question": "Do you restock designs?",
+                        "answer": "Yes, new stock arrives regularly."
+                    },
+                    {
+                        "question": "Can I visit the shop?",
+                        "answer": "Yes, visit us anytime during store hours."
+                    }
+                ]
+            },
+            "terms": {
+                "route": "/terms",
+                "heading": "Terms & Conditions",
+                "content": [
+                    "Prices may vary depending on stock.",
+                    "Designs shown may differ slightly due to lighting.",
+                    "Contact required for confirmation of availability.",
+                    "Delivery charges apply (if chosen)."
+                ]
+            },
+            "privacy": {
+                "route": "/privacy",
+                "heading": "Privacy Policy",
+                "content": [
+                    "We only collect information you provide through our contact form or WhatsApp.",
+                    "No data is shared or sold to third parties.",
+                    "We do not store any payment information."
+                ]
+            },
+            "returns": {
+                "route": "/returns",
+                "heading": "Return & Exchange Policy",
+                "policy": {
+                    "exchangePeriod": "3 days of purchase",
+                    "conditions": [
+                        "Items must be unused",
+                        "Items must be unwashed",
+                        "Items must be with original condition"
+                    ],
+                    "restrictions": [
+                        "No return on discounted items",
+                        "Exchange is subject to availability"
+                    ]
+                }
+            }
+        },
+        "navigation": {
+            "header": {
+                "logo": {
+                    "text": "Chand Garments",
+                    "link": "/"
+                },
+                "mainMenu": [
+                    {
+                        "label": "Home",
+                        "link": "/"
+                    },
+                    {
+                        "label": "Collections",
+                        "link": "/collections",
+                        "submenu": [
+                            {
+                                "label": "Kids (0-12 Years)",
+                                "link": "/collections/kids"
+                            },
+                            {
+                                "label": "Teens (13-16 Years)",
+                                "link": "/collections/teens"
+                            },
+                            {
+                                "label": "Ladies",
+                                "link": "/collections/ladies"
+                            },
+                            {
+                                "label": "Summer Collection",
+                                "link": "/collections/summer"
+                            },
+                            {
+                                "label": "Winter Collection",
+                                "link": "/collections/winter"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Gallery",
+                        "link": "/gallery"
+                    },
+                    {
+                        "label": "About Us",
+                        "link": "/about"
+                    },
+                    {
+                        "label": "Contact",
+                        "link": "/contact"
+                    }
+                ],
+                "utilityMenu": [
+                    {
+                        "label": "Size Guide",
+                        "link": "/size-guide"
+                    },
+                    {
+                        "label": "Offers",
+                        "link": "/offers"
+                    }
+                ]
+            },
+            "footer": {
+                "sections": [
+                    {
+                        "title": "Quick Links",
+                        "links": [
+                            {
+                                "label": "Home",
+                                "link": "/"
+                            },
+                            {
+                                "label": "About Us",
+                                "link": "/about"
+                            },
+                            {
+                                "label": "Collections",
+                                "link": "/collections"
+                            },
+                            {
+                                "label": "Gallery",
+                                "link": "/gallery"
+                            },
+                            {
+                                "label": "Contact",
+                                "link": "/contact"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Collections",
+                        "links": [
+                            {
+                                "label": "Kids Wear",
+                                "link": "/collections/kids"
+                            },
+                            {
+                                "label": "Teens Wear",
+                                "link": "/collections/teens"
+                            },
+                            {
+                                "label": "Ladies Wear",
+                                "link": "/collections/ladies"
+                            },
+                            {
+                                "label": "Summer Collection",
+                                "link": "/collections/summer"
+                            },
+                            {
+                                "label": "Winter Collection",
+                                "link": "/collections/winter"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Help & Support",
+                        "links": [
+                            {
+                                "label": "Size Guide",
+                                "link": "/size-guide"
+                            },
+                            {
+                                "label": "FAQ",
+                                "link": "/faq"
+                            },
+                            {
+                                "label": "Returns & Exchange",
+                                "link": "/returns"
+                            },
+                            {
+                                "label": "Testimonials",
+                                "link": "/testimonials"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Legal",
+                        "links": [
+                            {
+                                "label": "Terms & Conditions",
+                                "link": "/terms"
+                            },
+                            {
+                                "label": "Privacy Policy",
+                                "link": "/privacy"
+                            }
+                        ]
+                    }
+                ],
+                "contact": {
+                    "shopName": "Chand Garments",
+                    "address": "[Your Address]",
+                    "phone": "[Your Number]",
+                    "whatsapp": "[Your Number]",
+                    "timing": "10:00 AM – 9:00 PM"
+                },
+                "copyright": "© 2024 Chand Garments. All rights reserved."
+            }
+        },
+        "theme": {
+            "colors": {
+                "primary": "#1e40af",
+                "secondary": "#f59e0b",
+                "accent": "#ec4899",
+                "neutral": "#64748b",
+                "background": "#ffffff",
+                "text": "#0f172a"
+            },
+            "spacing": {
+                "section": "py-16 md:py-24",
+                "container": "container mx-auto px-4 md:px-6"
+            },
+            "animations": {
+                "fadeIn": "framer-motion",
+                "slideIn": "framer-motion",
+                "smoothScroll": "lenis"
+            }
+        },
+        "seo": {
+            "title": "Chand Garments - Quality Clothing for Kids, Teens & Ladies",
+            "description": "Shop premium quality garments for kids (0-12 years), teens (13-16 years), and ladies. Seasonal collections including summer and winter wear. Affordable prices, trendy designs.",
+            "keywords": "kids clothing, teens fashion, ladies wear, summer collection, winter collection, affordable garments, Pakistan clothing shop",
+            "ogImage": "/images/og-image.jpg"
+        },
+        "features": {
+            "smoothScrolling": true,
+            "darkMode": false,
+            "animations": true,
+            "responsiveDesign": true,
+            "whatsappIntegration": true,
+            "phoneIntegration": true,
+            "imageGallery": true,
+            "productFilters": true,
+            "testimonials": true,
+            "faqAccordion": true
+        }
+    }
+}
